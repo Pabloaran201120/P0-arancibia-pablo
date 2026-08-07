@@ -1,0 +1,12 @@
+{
+  "sistema_operativo": "Windows 11",
+  "version_sistema": "10.0.22631",
+  "arquitectura": "AMD64",
+  "arquitectura_bits": "64bit",
+  "version_python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "procesador": "AMD Athlon Silver 3050U with Radeon Graphics",
+  "nucleos_fisicos": 2,
+  "procesadores_logicos": 2,
+  "ram_total_bytes": 3669745664,
+  "ram_total_gb": 3.42
+}

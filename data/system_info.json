@@ -8,5 +8,8 @@
   "nucleos_fisicos": 2,
   "procesadores_logicos": 2,
   "ram_total_bytes": 3669745664,
-  "ram_total_gb": 3.42
+  "ram_total_gb": 3.42,
+  "ram_disponible_bytes": 370110464,
+  "ram_disponible_gb": 0.34,
+  "gpu": "AMD Radeon(TM) Graphics"
 }

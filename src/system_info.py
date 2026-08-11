@@ -59,8 +59,30 @@ def get_total_ram_bytes():
     return None
 
 
+def get_available_ram_bytes():
+    if sys.platform == "win32":
+        value = _powershell(
+            "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory"
+        )
+        if value:
+            try:
+                return int(float(value.splitlines()[0].strip())) * 1024
+            except ValueError:
+                return None
+    return None
+
+
+def get_gpu():
+    if sys.platform == "win32":
+        value = _powershell("(Get-CimInstance Win32_VideoController).Name")
+        if value:
+            return value.splitlines()[0].strip()
+    return None
+
+
 def build_system_info():
     ram = get_total_ram_bytes()
+    ram_libre = get_available_ram_bytes()
     return {
         "sistema_operativo": platform.system() + " " + platform.release(),
         "version_sistema": platform.version(),
@@ -72,6 +94,11 @@ def build_system_info():
         "procesadores_logicos": get_logical_processors(),
         "ram_total_bytes": ram,
         "ram_total_gb": round(ram / (1024 ** 3), 2) if ram else None,
+        "ram_disponible_bytes": ram_libre,
+        "ram_disponible_gb": round(ram_libre / (1024 ** 3), 2)
+        if ram_libre
+        else None,
+        "gpu": get_gpu(),
     }
 
 

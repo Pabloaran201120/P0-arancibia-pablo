@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -40,3 +41,14 @@ def test_entradas_vacias():
         mimatmul([], [[1], [2]])
     with pytest.raises(ValueError):
         mimatmul([[1], [2]], [])
+
+
+def test_resultados_consistentes_con_numpy():
+    rng = np.random.default_rng(42)
+    A = rng.random((3, 4))
+    B = rng.random((4, 2))
+    resultado = np.array(mimatmul(A.tolist(), B.tolist()))
+    esperado = A @ B
+    assert resultado.shape == esperado.shape
+    assert np.allclose(resultado, esperado)
+
